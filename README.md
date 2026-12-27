@@ -2,9 +2,10 @@
 Aplikasi untuk mencatat, membersihkan, menganalisis, dan memvisualisasikan data penjualan toko.
 
 ## Anggota Kelompok
-- Nama 1 (NIM) - Backend & Database (`db.py`, `app.py`)
-- Nama 2 (NIM) - Analisis Data (`analisis.py`)
-- Nama 3 (NIM) - Visualisasi & Testing (`visualisasi.py`, `test_analisis.py`)
+- Bisma Wisesa (202455103) - Backend & Database (`db.py`, `app.py`)
+- Adzani Irgi (202455101) - Analisis Data (`analisis.py`)
+- Azka Azkya Nur Hidayat 67 (202455102) - Visualisasi & API (`visualisasi.py`, `test_analisis.py`)
+- M Alif Syahdila Rivian (1202455108) - Pengujian & Dokumentasi
 
 ## Cara Menjalankan
 1. `python -m venv venv`
