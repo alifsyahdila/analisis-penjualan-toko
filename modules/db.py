@@ -1,10 +1,13 @@
+from pathlib import Path
 import sqlite3
 import pandas as pd
 
-DB_PATH = "data/penjualan.db"
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = str(BASE_DIR / "data" / "penjualan.db")
 
 
 def koneksi_db():
+    Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
     return sqlite3.connect(DB_PATH)
 
 
@@ -32,7 +35,9 @@ def tambah_penjualan(kategori, jumlah, harga):
 
 def ambil_semua_penjualan():
     with koneksi_db() as conn:
-        cursor = conn.execute("SELECT id, kategori, jumlah, harga FROM penjualan")
+        cursor = conn.execute(
+            "SELECT id, kategori, jumlah, harga FROM penjualan"
+        )
         rows = cursor.fetchall()
     return [
         {"id": r[0], "kategori": r[1], "jumlah": r[2], "harga": r[3]}
@@ -56,3 +61,13 @@ def ubah_penjualan(id_item, jumlah, harga):
 def hapus_penjualan(id_item):
     with koneksi_db() as conn:
         conn.execute("DELETE FROM penjualan WHERE id = ?", (id_item,))
+
+
+if __name__ == "__main__":
+    init_db()
+    if not ambil_semua_penjualan():
+        tambah_penjualan("Elektronik", 2, 1000000)
+        tambah_penjualan("Aksesoris", 5, 50000)
+        tambah_penjualan("Penyimpanan", 2, 650000)
+    print("Database siap:", len(ambil_semua_penjualan()), "data")
+
